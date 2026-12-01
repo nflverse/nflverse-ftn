@@ -20,8 +20,10 @@ update_ftn_game_ids <- function(){
     return(invisible(FALSE))
   }
 
-  if (all(game_ids$ftn_game_id %in% current_data$ftn_game_id)){
-    cli::cli_alert_success("No new game IDs, exiting...")
+  # the week of a game can change, so compare both IDs
+  pair <- function(x) paste(x$nflverse_game_id, x$ftn_game_id)
+  if (all(pair(game_ids) %in% pair(current_data))) {
+    cli::cli_alert_success("No new or changed game IDs, exiting...")
     return(invisible(FALSE))
   }
 
