@@ -1,7 +1,7 @@
+# Started by guga31bb's crontab via workflow_dispatch, in New York time
+# (schedule: https://status.nflverse.com). GitHub's schedule started it hours
+# late, and both together would run every update twice.
 on:
-  schedule:
-    # every six hours, offset from Update FTN Data
-    - cron: '37 */6 * 9-12,1-2 *'
   workflow_dispatch:
 
 name: Update FTN Game IDs
