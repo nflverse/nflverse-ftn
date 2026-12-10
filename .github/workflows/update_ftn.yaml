@@ -1,7 +1,7 @@
+# Started by guga31bb's crontab via workflow_dispatch, in New York time
+# (schedule: https://status.nflverse.com). A GitHub schedule here would run
+# every update twice.
 on:
-  schedule:
-    # every six hours
-    - cron: '7 */6 * 9-12,1-2 *'
   workflow_dispatch:
 
 name: Update FTN Data
