@@ -94,6 +94,17 @@ ftn_nflverse <- function(gid = NULL, year = NULL, week = NULL){
       names(.SD),
       \(col, nm) if(grepl("is_",nm)) return(as.logical(col)) else return(col)
     )
+  ][
+    # Since 2023 FTN sends "0" for missing codes in these columns, and some
+    # codes carry a leading space. None of them has a real "0" code.
+    , c("starting_hash", "qb_location", "read_thrown") := lapply(
+      .SD,
+      \(col) {
+        col <- trimws(col)
+        replace(col, col %in% c("0", ""), NA_character_)
+      }
+    ),
+    .SDcols = c("starting_hash", "qb_location", "read_thrown")
   ]
 
   out <- data.table::rbindlist(
